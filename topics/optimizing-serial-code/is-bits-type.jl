@@ -1,8 +1,8 @@
 using BenchmarkTools
 
 struct MySlowComplex
-    real <: Any
-    imag <: Any
+    real
+    imag
 end
 
 Base.:+(a::MySlowComplex, b::MySlowComplex) = MySlowComplex(a.real + b.real, a.imag + b.imag)
@@ -17,7 +17,7 @@ end
 
 Base.:+(a::MyFastComplex, b::MyFastComplex) = MyFastComplex(a.real + b.real, a.imag + b.imag)
 Base.:+(a::MyFastComplex, b::Number) = MyFastComplex(a.real + b, a.imag)
-Base.:+(a::Number, b::MyFastComplex) = MySlowComplex(a + b.real, b.imag)
+Base.:+(a::Number, b::MyFastComplex) = MyFastComplex(a + b.real, b.imag)
 
 function main()
     # MySlowComplex is not a bits type
@@ -27,4 +27,4 @@ end
 
 if abspath(PROGRAM_FILE) == @__FILE__
     main()
-end
+end 

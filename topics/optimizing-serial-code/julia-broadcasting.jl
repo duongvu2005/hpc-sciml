@@ -10,7 +10,7 @@ end
 function unfused(A, B, C)
     # this one is done in higher language like in Python,
     # since you need JIT to compile the new func on the fly
-    tmp = A +. B
+    tmp = A .+ B
     return tmp .+ C
 end
 

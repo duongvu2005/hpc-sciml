@@ -25,15 +25,17 @@ function Base.:/(a::MyComplex, b::MyComplex)
 end
 
 # identities
-Base.zero(::Type{MyComplex}) = MyComplex(0, 0)
-Base.one(::Type{MyComplex}) = MyComplex(1, 0)
+Base.zero(::Type{MyComplex{T}}) where {T} = MyComplex(zero(T), zero(T))
+Base.one(::Type{MyComplex{T}}) where {T} = MyComplex(one(T), zero(T))
 
 # equality
 Base.:(==)(a::MyComplex, b::MyComplex) = (a.real == b.real) && (a.imag == b.imag)
 
 # promote & convert
-Base.convert(::Type{MyComplex}, x::Number) = MyComplex(x, zero(x))
-Base.promote_rule(::Type{MyComplex}, ::Type{T}) where {T<:Number} = MyComplex
+Base.convert(::Type{MyComplex{T}}, x::Real) where {T} = MyComplex{T}(x, zero(T))
+Base.convert(::Type{MyComplex{T}}, z::MyComplex) where {T} = MyComplex{T}(z.real, z.imag)
+Base.promote_rule(::Type{MyComplex{T}}, ::Type{S}) where {T, S<:Real} = MyComplex{promote_type(T, S)}
+Base.promote_rule(::Type{MyComplex{T}}, ::Type{MyComplex{S}}) where {T, S} = MyComplex{promote_type(T, S)}
 
 # broadcasting
 Base.broadcastable(x::MyComplex) = Ref(x)
