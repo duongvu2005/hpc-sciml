@@ -11,3 +11,6 @@ repl = "julia --project=. --threads=auto"
 
 [dependencies]
 julia = ">=1.13.0,<1.14"
+
+[activation.env]
+FONTCONFIG_FILE = "/etc/fonts/fonts.conf"
